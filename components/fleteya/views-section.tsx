@@ -126,36 +126,36 @@ export function ViewsSection() {
         </div>
 
         {/* Content */}
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-8 max-w-5xl mx-auto">
           {/* Points */}
-          <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-6`}>
-            <div className="flex items-center gap-3 mb-6">
-              <div className={`p-3 bg-gradient-to-br ${currentView.color} rounded-xl`}>
-                <currentView.icon className="w-6 h-6 text-white" />
+          <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-8`}>
+            <div className="flex flex-col gap-4 mb-8 md:flex-row md:items-center">
+              <div className={`p-4 bg-gradient-to-br ${currentView.color} rounded-2xl`}>
+                <currentView.icon className="w-7 h-7 text-white" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-foreground">Vista {currentView.name}</h3>
-                <p className="text-sm text-muted-foreground">{currentView.diagram}</p>
+                <h3 className="text-3xl md:text-4xl font-bold text-foreground">Vista {currentView.name}</h3>
+                <p className="text-base md:text-lg text-muted-foreground">{currentView.diagram}</p>
               </div>
             </div>
 
-            <ul className="space-y-3">
+            <ul className="space-y-4">
               {currentView.points.map((point, i) => (
-                <li key={i} className="flex items-center gap-3 bg-muted/30 rounded-xl px-4 py-3">
-                  <div className={`w-6 h-6 bg-gradient-to-br ${currentView.color} rounded-lg flex items-center justify-center text-xs font-bold text-white`}>
+                <li key={i} className="flex items-center gap-4 bg-muted/30 rounded-2xl px-5 py-4">
+                  <div className={`w-8 h-8 bg-gradient-to-br ${currentView.color} rounded-2xl flex items-center justify-center text-sm font-bold text-white`}>
                     {i + 1}
                   </div>
-                  <span className="text-foreground">{point}</span>
+                  <span className="text-lg md:text-xl text-foreground">{point}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Diagram Placeholder */}
-          <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-6`}>
-            <h4 className="text-sm font-bold text-foreground mb-4 uppercase tracking-wider">Diagrama</h4>
-            <div className={`min-h-[300px] border-2 border-dashed ${currentView.border} rounded-xl overflow-hidden p-6`}>
-              <div className="relative h-[330px] w-full rounded-xl overflow-hidden border border-border bg-muted/5">
+          <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-8`}>
+            <h4 className="text-base md:text-lg font-bold text-foreground mb-5 uppercase tracking-wider">Diagrama</h4>
+            <div className={`border-2 border-dashed ${currentView.border} rounded-3xl overflow-hidden p-4 bg-muted/5`}>
+              <div className="relative h-[360px] w-full rounded-3xl overflow-hidden border border-border bg-muted/10">
                 <Image
                   src={currentView.image}
                   alt={currentView.imageAlt}
@@ -164,7 +164,7 @@ export function ViewsSection() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
-              <p className="text-muted-foreground text-sm text-center mt-4">
+              <p className="text-lg text-muted-foreground text-center mt-6">
                 {currentView.diagram}
               </p>
             </div>
