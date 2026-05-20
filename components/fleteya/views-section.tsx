@@ -1,0 +1,160 @@
+"use client"
+
+import { useState } from "react"
+import { ImageIcon, Layers, GitBranch, Server, Code, Cloud } from "lucide-react"
+import { cn } from "@/lib/utils"
+
+const views = [
+  {
+    id: "functional",
+    name: "Funcional",
+    icon: Layers,
+    diagram: "Casos de Uso",
+    color: "from-blue-500 to-cyan-500",
+    border: "border-blue-500/30",
+    points: [
+      "Interaccion empresas - transportadores",
+      "Publicacion y postulacion",
+      "Matching y confirmacion",
+      "Generacion de manifiestos",
+    ],
+  },
+  {
+    id: "logical",
+    name: "Logica",
+    icon: GitBranch,
+    diagram: "Microservicios",
+    color: "from-purple-500 to-pink-500",
+    border: "border-purple-500/30",
+    points: [
+      "Database per Service",
+      "MS Matching de Carga",
+      "MS Gestion de Usuarios",
+      "MS RNDC (Manifiestos)",
+    ],
+  },
+  {
+    id: "process",
+    name: "Procesos",
+    icon: Server,
+    diagram: "Flujo de Eventos",
+    color: "from-green-500 to-emerald-500",
+    border: "border-green-500/30",
+    points: [
+      "Procesamiento asincronico",
+      "Coreografia de eventos",
+      "Bus de mensajeria",
+      "Worker independiente RNDC",
+    ],
+  },
+  {
+    id: "development",
+    name: "Desarrollo",
+    icon: Code,
+    diagram: "Paquetes",
+    color: "from-orange-500 to-yellow-500",
+    border: "border-orange-500/30",
+    points: [
+      "Clean Architecture",
+      "Separacion por dominios",
+      "Repositorios independientes",
+      "Desarrollo paralelo",
+    ],
+  },
+  {
+    id: "physical",
+    name: "Fisica",
+    icon: Cloud,
+    diagram: "Despliegue Cloud",
+    color: "from-cyan-500 to-blue-500",
+    border: "border-cyan-500/30",
+    points: [
+      "Frontend en Edge (Vercel)",
+      "Backend en AWS VPC",
+      "Broker de eventos",
+      "Escalabilidad horizontal",
+    ],
+  },
+]
+
+export function ViewsSection() {
+  const [activeView, setActiveView] = useState("functional")
+  const currentView = views.find((v) => v.id === activeView) || views[0]
+
+  return (
+    <section id="views" className="py-20 bg-background relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px]" />
+
+      <div className="container mx-auto px-6 relative">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-2 bg-accent/10 text-accent text-sm font-medium px-4 py-2 rounded-full mb-4 border border-accent/20">
+            <Layers className="w-4 h-4" />
+            Modelo 4+1
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground">Vistas Arquitectonicas</h2>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {views.map((view) => (
+            <button
+              key={view.id}
+              onClick={() => setActiveView(view.id)}
+              className={cn(
+                "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all",
+                activeView === view.id
+                  ? `bg-gradient-to-r ${view.color} text-white`
+                  : "bg-card border border-border text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <view.icon className="w-4 h-4" />
+              {view.name}
+            </button>
+          ))}
+        </div>
+
+        {/* Content */}
+        <div className="grid lg:grid-cols-2 gap-6">
+          {/* Points */}
+          <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-6`}>
+            <div className="flex items-center gap-3 mb-6">
+              <div className={`p-3 bg-gradient-to-br ${currentView.color} rounded-xl`}>
+                <currentView.icon className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-foreground">Vista {currentView.name}</h3>
+                <p className="text-sm text-muted-foreground">{currentView.diagram}</p>
+              </div>
+            </div>
+
+            <ul className="space-y-3">
+              {currentView.points.map((point, i) => (
+                <li key={i} className="flex items-center gap-3 bg-muted/30 rounded-xl px-4 py-3">
+                  <div className={`w-6 h-6 bg-gradient-to-br ${currentView.color} rounded-lg flex items-center justify-center text-xs font-bold text-white`}>
+                    {i + 1}
+                  </div>
+                  <span className="text-foreground">{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Diagram Placeholder */}
+          <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-6`}>
+            <h4 className="text-sm font-bold text-foreground mb-4 uppercase tracking-wider">Diagrama</h4>
+            <div className={`min-h-[300px] border-2 border-dashed ${currentView.border} rounded-xl flex flex-col items-center justify-center p-6`}>
+              <div className={`p-4 bg-gradient-to-br ${currentView.color} rounded-xl mb-4 opacity-30`}>
+                <ImageIcon className="w-10 h-10 text-white" />
+              </div>
+              <p className="text-muted-foreground text-sm text-center mb-2">[Insertar Diagrama]</p>
+              <p className={`font-bold bg-gradient-to-r ${currentView.color} bg-clip-text text-transparent`}>
+                {currentView.diagram}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
