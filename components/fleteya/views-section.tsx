@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useState } from "react"
 import { ImageIcon, Layers, GitBranch, Server, Code, Cloud } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -10,6 +11,8 @@ const views = [
     name: "Funcional",
     icon: Layers,
     diagram: "Casos de Uso",
+    image: "/Casos de Uso.png",
+    imageAlt: "Diagrama de casos de uso",
     color: "from-blue-500 to-cyan-500",
     border: "border-blue-500/30",
     points: [
@@ -24,6 +27,8 @@ const views = [
     name: "Logica",
     icon: GitBranch,
     diagram: "Microservicios",
+    image: "/Vista lógica.jpeg",
+    imageAlt: "Diagrama de vista lógica",
     color: "from-purple-500 to-pink-500",
     border: "border-purple-500/30",
     points: [
@@ -38,6 +43,8 @@ const views = [
     name: "Procesos",
     icon: Server,
     diagram: "Flujo de Eventos",
+    image: "/Vista de Procesos.jpeg",
+    imageAlt: "Diagrama de vista de procesos",
     color: "from-green-500 to-emerald-500",
     border: "border-green-500/30",
     points: [
@@ -52,6 +59,8 @@ const views = [
     name: "Desarrollo",
     icon: Code,
     diagram: "Paquetes",
+    image: "/Vista de Desarrollo.jpeg",
+    imageAlt: "Diagrama de vista de desarrollo",
     color: "from-orange-500 to-yellow-500",
     border: "border-orange-500/30",
     points: [
@@ -66,6 +75,8 @@ const views = [
     name: "Fisica",
     icon: Cloud,
     diagram: "Despliegue Cloud",
+    image: "/Vista Física.jpeg",
+    imageAlt: "Diagrama de vista física",
     color: "from-cyan-500 to-blue-500",
     border: "border-cyan-500/30",
     points: [
@@ -143,12 +154,17 @@ export function ViewsSection() {
           {/* Diagram Placeholder */}
           <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-6`}>
             <h4 className="text-sm font-bold text-foreground mb-4 uppercase tracking-wider">Diagrama</h4>
-            <div className={`min-h-[300px] border-2 border-dashed ${currentView.border} rounded-xl flex flex-col items-center justify-center p-6`}>
-              <div className={`p-4 bg-gradient-to-br ${currentView.color} rounded-xl mb-4 opacity-30`}>
-                <ImageIcon className="w-10 h-10 text-white" />
+            <div className={`min-h-[300px] border-2 border-dashed ${currentView.border} rounded-xl overflow-hidden p-6`}>
+              <div className="relative h-[330px] w-full rounded-xl overflow-hidden border border-border bg-muted/5">
+                <Image
+                  src={currentView.image}
+                  alt={currentView.imageAlt}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
-              <p className="text-muted-foreground text-sm text-center mb-2">[Insertar Diagrama]</p>
-              <p className={`font-bold bg-gradient-to-r ${currentView.color} bg-clip-text text-transparent`}>
+              <p className="text-muted-foreground text-sm text-center mt-4">
                 {currentView.diagram}
               </p>
             </div>
