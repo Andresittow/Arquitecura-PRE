@@ -155,7 +155,7 @@ export function ViewsSection() {
           <div className={`bg-card/90 border ${currentView.border} rounded-2xl p-8`}>
             <h4 className="text-base md:text-lg font-bold text-foreground mb-5 uppercase tracking-wider">Diagrama</h4>
             <div className={`border-2 border-dashed ${currentView.border} rounded-3xl overflow-hidden p-4 bg-muted/5`}>
-              <div className="relative h-[360px] w-full rounded-3xl overflow-hidden border border-border bg-muted/10">
+              <div className="relative h-[520px] w-full rounded-3xl overflow-hidden border border-border bg-muted/10">
                 <Image
                   src={currentView.image}
                   alt={currentView.imageAlt}
